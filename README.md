@@ -1,239 +1,221 @@
 # Cin7 Business Performance Analyzer: Excel Reporting Template & Inventory Profitability Dashboard for Cin7 Core (DEAR) & Omni
-<img width="2880" height="1228" alt="image" src="https://github.com/user-attachments/assets/2e8d2054-0ff2-46b5-9716-405840fa0be8" />
 
+![Cin7 Business Performance Analyzer Dashboard](https://github.com/user-attachments/assets/2e8d2054-0ff2-46b5-9716-405840fa0be8)
 
-> **Product Summary:** **Cin7 Business Performance Analyzer** is a lightweight **Excel reporting template** and **inventory profitability dashboard** built for **Cin7 Core (formerly DEAR Inventory)** and **Cin7 Omni** users. It converts raw **Cin7 CSV exports** (sales orders, stock on hand, and purchase receipts) into an automated **SKU gross margin calculator**, **working capital tracker**, and **purchase order (PO) cost variance audit** without deploying external BI software.
+A lightweight **Excel reporting template and inventory profitability dashboard (`.xlsx`)** built for **Cin7 Core (formerly DEAR Inventory)** and **Cin7 Omni** users. It converts three standard Cin7 CSV exports—**sales orders**, **stock on hand**, and **purchase receipts**—into a structured **SKU gross margin calculator**, **channel contribution analyzer**, **multi-warehouse Available-to-Promise (ATP) & ABC working-capital tracker**, **purchase order (PO) cost variance audit**, and prioritized **exception report**, all inside an offline Microsoft Excel workbook without deploying external BI software.
 
-Companies running **Cin7 Core** or **Cin7 Omni** capture granular transaction data, yet native ERP exports keep sales performance, warehouse stock levels, and supplier pricing in separate silos. **Cin7 Business Performance Analyzer** bridges that gap as a structured **ERP decision-support toolkit**. By standardizing raw CSV data into a single **Excel analysis workbook**, operations and finance teams can reconcile **landed Cost of Goods Sold (COGS)**, isolate **unallocated Available-to-Promise (ATP) inventory**, and flag operational exceptions in minutes.
+**Try the workflow:** [Open the Interactive Browser Trial Experience](https://hyvoid.github.io/cin7-excel-reporting-template/) — Explore a representative Cin7 analytics workflow in your browser to see how SKU profitability, ABC inventory classification, and exception flags connect. This browser trial demonstrates the problem-solving process; it does not include the full 12-worksheet Excel architecture, multi-currency parameter engine, raw CSV ingestion workflow, or offline local archiving.
 
-The reporting template answers five recurring commercial and inventory management questions:
-
-- **SKU-Level Gross Margin:** Which products generate positive gross profit after matching sales revenue against weighted-average or latest recorded purchase costs?
-- **Net Sales Channel Contribution:** Which e-commerce marketplaces, B2B wholesale portals, or POS channels drive real net margin after deducting configurable platform fee allowances?
-- **Working Capital & Dead Stock Exposure:** How much cash is trapped in warehouse stock on hand (SOH), and which SKUs classify as overstocked, slow-moving dead stock, or high-velocity stockout risks?
-- **Supplier Price Creep & PO Variance:** Which items have experienced material unit-cost increases on recent purchase receipts compared to historical weighted-average costs?
-- **Prioritized Exception Management:** Which negative-margin SKUs, replenishment bottlenecks, and cost spikes require immediate pricing or purchasing intervention?
-
-Raw Cin7 exports enter through dedicated paste-values input sheets (`Import_Sales`, `Import_Inventory`, `Import_Purchases`). Automated calculation layers clean SKU identifiers, consolidate multi-warehouse inventory, calculate sales-line profitability, and populate an **Executive KPI Dashboard** alongside an actionable **Exception Report**. This workflow complements your existing Cin7 ERP environment while leaving underlying accounting ledgers, tax records, and live order fulfillment untouched.
-
-> ### Try the Cin7 Analytics Toolkit: Interactive Web Demo or Reusable Excel Template
->
-> Evaluate the reporting structure immediately in your browser, or download the full `.xlsx` template for recurring monthly analysis:
->
-> - 🌐 **[Launch the Interactive Cin7 Analytics Web Demo (Free Browser Preview — Zero Setup)](https://hyvoid.github.io/cin7-excel-reporting-template/)** — Inspect sample SKU profitability tables, ABC inventory classifications, and exception flags directly in your browser without registration.
-> - 📥 **[Download the Cin7 Excel Reporting Template (.xlsx Workbook for Recurring Analysis & Offline Audits)](https://theseusworkshop.com/l/ykwzbo?utm_source=github&utm_medium=GitHub%20README&utm_campaign=readme%20new%20launch&utm_content=cin7-excel-reporting-template)** — Get the full dynamic-array Excel workbook to import your own Cin7 CSV files, customize business thresholds, and maintain historical operating records.
->
-> *Commercial Assurance: Where the downloadable `.xlsx` Excel workbook is offered as a paid license, every purchase is backed by a 30-day, no-questions-asked money-back guarantee.*
->
-
-
-## Questions, Feedback & Product Updates
-
-This toolkit is designed around practical cin7 csv normalization, sku profitability, inventory valuation and po variance workflows. Feedback helps identify unclear assumptions, missing scenarios, calculation issues, and improvements to the decision process.
-
-- **Questions & workflow fit:** [Ask about Cin7 export columns, SKU normalization, weighted-average versus latest cost, channel fee adjustments, stock-on-hand versus ATP, ABC classification, days of supply, or PO purchase-price variance](https://github.com/HyVoid/business-decision-toolbox/discussions/categories/questions).
-- **Ideas & improvements:** [Suggest additional Cin7 export mappings, inventory exception rules, cost-valuation methods, channel contribution reports, or management dashboard metrics](https://github.com/HyVoid/business-decision-toolbox/discussions/categories/ideas).
-- **Report a technical problem:** [Open the cin7-excel-reporting-template issue form](https://github.com/HyVoid/cin7-excel-reporting-template/issues/new?template=bug-report.yml).
-- **Product updates:** [Follow maintenance and improvement notes](https://github.com/HyVoid/business-decision-toolbox/discussions/categories/product-updates).
-
-Do not post raw Cin7 exports, customer/order details, supplier identifiers, private SKU cost lists, inventory valuation reports, credentials, API tokens, or confidential sales data. Use synthetic item IDs, quantities, costs, and transaction examples.
-Use the smallest reproducible example possible. Include the relevant worksheet, input field, date or scenario, and expected versus actual result. Browser demos and spreadsheet previews should be described separately from the downloadable Excel workbook when reporting an environment-specific issue.
+**Use the Excel workbench:** [Get the Cin7 Business Performance Analyzer Excel Workbook (`.xlsx`)](https://theseusworkshop.com/l/ykwzbo?utm_source=github&utm_medium=GitHub%20README&utm_campaign=readme%20new%20launch&utm_content=cin7-excel-reporting-template) — Run recurring weekly or monthly analyses locally on your own Cin7 CSV exports, customize margin and inventory thresholds, and retain full historical audit records offline.
 
 ---
 
-## What It Helps You Track: Cin7 Margin, Inventory Valuation & PO Cost Metrics
+## Browser Demo vs. Excel Workbook at a Glance
 
-Instead of manually stitching together disconnected ERP spreadsheets with fragile lookup formulas, use this structured mapping to track six core operational dimensions:
+The **Browser Demo** (hosted via GitHub Pages) is a lightweight trial experience that lets you preview how SKU margins, ABC classifications, and operational exception rules work together before adopting the workbook. The **Excel Workbook (`.xlsx`)** is the complete offline operational tool structured across twelve coordinated worksheets (`Instructions`, `Parameters`, three `Import_` sheets, `Data_Cleaning`, `Cost_Engine`, `Margin_Engine`, `Inventory_Analytics`, `Sales_Analytics`, `Exception_Report`, and `Executive_Dashboard`).
 
-| Tracking Dimension & Search Focus | Operational Pain Point in Native Cin7 Exports | How the Analyzer Solves It (Metrics & Output) |
+| Capability / Component | Browser Demo (Trial Experience) | Excel Workbook (`.xlsx`) |
+| :--- | :---: | :---: |
+| **Best For** | Exploring sample SKU profitability, ABC tiers, and exception logic online | Running recurring S&OP reviews, PO cost audits, and working-capital diagnostics on real Cin7 exports |
+| **Access & Format** | Free browser walkthrough (no installation or registration required) | Local Microsoft Excel `.xlsx` workbook (available via [Theseus Workshop](https://theseusworkshop.com/l/ykwzbo?utm_source=github&utm_medium=GitHub%20README&utm_campaign=readme%20new%20launch&utm_content=cin7-excel-reporting-template)) |
+| **Privacy & Offline Use** | Runs in a web browser; use synthetic test figures only | Runs offline on your local computer; sales orders, supplier costs, and inventory values stay in your own files |
+| **Save & Recurring Monthly Archiving** | Session-based preview only | Save separate local snapshots each week or month to track margin and stock trends over time |
+| **Raw Three-Export Cin7 Ingestion** | Sample dataset preview | Dedicated paste-values tabs (`Import_Sales`, `Import_Inventory`, `Import_Purchases`) supporting up to ~50,000 rows per table |
+| **SKU Normalization & Warehouse Roll-Up** | Representative view | Automated `Data_Cleaning` layer standardizing SKU casing/spaces and consolidating multi-warehouse physical, reserved, and incoming stock |
+| **Multi-Currency Costing & PO Variance** | Simplified illustration | Dedicated `Cost_Engine` converting USD/EUR transactions to base currency and benchmarking WAC vs. latest PO unit cost |
+| **Channel-Fee Adjusted Margin Analysis** | Basic summary | Full `Margin_Engine` and `Sales_Analytics` applying configurable channel fee allowances and ranking SKU & channel contribution |
+| **ABC Pareto & Days of Supply (DOS) Matrix** | Representative output | Dedicated `Inventory_Analytics` isolating unallocated ATP stock, turnover days, ABC value classes, and dead-stock exposure |
+| **Prioritized Exception Triage & Dashboard** | Representative flags | Automated `Exception_Report` and `Executive_Dashboard` with configurable thresholds in `Parameters` and inspectable native Excel formulas |
+
+*Note: Current pricing, licensing, and delivery details for the Excel workbook are listed on the [official product page](https://theseusworkshop.com/l/ykwzbo?utm_source=github&utm_medium=GitHub%20README&utm_campaign=readme%20new%20launch&utm_content=cin7-excel-reporting-template).*
+
+---
+
+## What It Helps You Track
+
+Companies running Cin7 Core or Cin7 Omni capture detailed operational transactions, yet native exports keep sales lines, warehouse stock snapshots, and supplier purchase receipts in separate modules. This workbook connects all three datasets to answer six recurring commercial and inventory questions:
+
+| User Question / Cin7 Reporting Pain Point | What the Workbook Handles | Result or Decision Supported |
 | :--- | :--- | :--- |
-| **SKU-Level Profitability & Gross Margin Analysis** | Native Cin7 sales exports rank products by top-line revenue, often hiding high-volume SKUs that sell at negative or razor-thin margins once actual purchase costs are applied. | Matches line-item sales revenue against estimated **Cost of Goods Sold (COGS)** to calculate exact **gross profit ($)** and **gross margin (%)** per SKU against your target threshold. |
-| **Multichannel Net Contribution & Fee Modeling** | Comparing Shopify DTC, Amazon Marketplace, and B2B wholesale revenue at face value ignores referral fees, payment processing, and commission structures. | Applies a configurable **channel-fee allowance (%)** to each sales channel, ranking channels by **net profit contribution** so teams see where real cash is generated. |
-| **Multi-Warehouse Stock on Hand (SOH) & ATP Isolation** | Warehouse snapshot reports display total physical units on hand, causing sales teams to over-commit stock that is already allocated to open customer orders. | Consolidates multi-location inventory while separating **Physical Stock** from **Allocated Stock**, exposing true **Unallocated Available-to-Promise (ATP)** units and tied-up capital. |
-| **Inventory Health, Turnover & ABC Classification** | High-value slow movers and imminent stockouts remain buried across thousands of warehouse rows until cash flow tightens or bestsellers go on backorder. | Automatically calculates **Days of Supply (DOS)**, **inventory turnover days**, and **ABC value tiers (A/B/C)** to categorize every SKU as Healthy, Slow-Moving, Overstock, or Stockout Risk. |
-| **Purchase Order (PO) Cost Variance & Supplier Creep** | Incremental supplier price hikes sit inside individual purchase receipt lines, eroding product margins weeks before finance spots the variance in monthly accounting closes. | Benchmarks each SKU's **Weighted-Average Cost (WAC)** against its **Latest Recorded Purchase Price**, flagging any unit-cost spike that exceeds your configured variance tolerance. |
-| **Automated Management-by-Exception Triaging** | Operations analysts spend hours filtering CSV dumps across three modules just to build a weekly agenda for purchasing and pricing meetings. | Aggregates negative margins, margin misses, cost spikes, and stock warnings into one prioritized **Exception Report** with severity rankings and recommended corrective actions. |
+| **Which SKUs actually generate gross profit after real purchase costs?** | Matches normalized order-line sales revenue against estimated COGS in `Margin_Engine` using weighted-average or reference unit costs from `Cost_Engine`. | Exposes exact **gross profit** and **gross margin (%)** per SKU against your target and minimum thresholds instead of ranking by top-line revenue alone. |
+| **Which sales channels contribute real net margin after platform fees?** | Deducts a configurable **channel platform-fee allowance (%)** from channel gross profit in `Sales_Analytics`. | Ranks e-commerce marketplaces, DTC storefronts, and B2B wholesale portals by **fee-adjusted net contribution**. |
+| **How much warehouse stock is truly available to sell (SOH vs. ATP)?** | Consolidates multi-warehouse inventory in `Data_Cleaning` and separates **Physical Stock** from **Reserved (Allocated) Stock** and incoming stock. | Isolates **Unallocated Available-to-Promise (ATP)** units so sales teams do not over-commit inventory already reserved for open orders. |
+| **Where is working capital trapped in slow-moving or overstocked SKUs?** | Computes **Inventory Value**, **Average Daily Sales**, **Days of Supply (DOS)**, turnover days, and **ABC Pareto value classes (A/B/C)** in `Inventory_Analytics`. | Flags high-capital dead stock (`Class A + Overstock/Slow-Moving`) alongside imminent stockout risks before cash flow tightens or bestsellers backorder. |
+| **Are supplier price hikes quietly eroding product margins?** | Converts multi-currency receipts into base currency in `Cost_Engine` and compares **Weighted-Average Purchase Cost (WAC)** against **Latest Recorded PO Unit Cost**. | Flags material **PO cost variances** exceeding your alert threshold so purchasing can renegotiate or adjust price lists before old inventory clears. |
+| **Which operational fires need action first this Monday?** | Evaluates every active SKU against your business rules in `Exception_Report` (zero/negative profit, low margin, stockout, overstock, cost spike). | Produces one prioritized exception queue with risk exposure and recommended actions, summarized in `Executive_Dashboard`. |
 
 ---
 
-## How to Analyze Cin7 CSV Exports in Excel: 4-Step Quick Start Tutorial
+## Quick Start Workflow
 
-Follow this four-step operating cycle to transform raw Cin7 data into an executive review. Configure your financial rules once, paste your latest CSV exports, audit the automated dashboards, and repeat on a weekly or monthly cadence.
+The workbook follows a repeatable one-way data pipeline: **configure business rules once, paste raw Cin7 CSV exports as values, and review the automated dashboards**.
 
-### Step 1: Configure Financial Thresholds, Currency Rates & ABC Inventory Rules
-Open the `Parameters` tab to establish the commercial assumptions governing your workbook. Set your base reporting currency symbol, **USD and EUR foreign exchange rates**, analysis date range (days), minimum **gross-margin threshold (%)**, **Days of Supply (DOS)** stockout and overstock limits, **ABC Pareto classification cutoffs**, **purchase-cost variance alert threshold (%)**, channel fee allowances, and period gross-profit budget target. Update these parameters whenever exchange rates or company margin policies shift.
+### Step 1: Configure Commercial Thresholds & FX Rates (`Parameters`)
 
-### Step 2: Import Raw Cin7 Sales, Stock on Hand (SOH) & Purchase Order CSV Exports
-Export your standard transaction reports from **Cin7 Core** or **Cin7 Omni** to CSV format, then use **Paste Values** to load the records into the three dedicated raw-input tabs:
+Review the `Instructions` tab, then set your 14 centralized operating assumptions in `Parameters` (`C4:C17`): base currency symbol, USD and EUR exchange rates, analysis period in days (e.g., 90 days), target and minimum gross-margin thresholds, channel platform-fee allowance, low-stock and overstock Days of Supply (DOS) limits, slow-moving unit threshold, ABC cumulative value cutoffs (e.g., $70\%$ / $90\%$), PO cost-variance alert threshold, and gross-profit budget target.
 
-- `Import_Sales`: Paste order-line sales history (SKU, channel, quantity sold, line revenue, currency).
-- `Import_Inventory`: Paste current warehouse inventory snapshots (SKU, warehouse location, physical quantity on hand, allocated quantity).
-- `Import_Purchases`: Paste historical purchase receipts and supplier invoice lines (SKU, receipt date, quantity received, unit purchase price, currency).
+### Step 2: Paste Raw Cin7 Sales, Inventory & Purchase Exports (`Import_` Sheets)
 
-Keeping raw CSV inputs isolated from downstream formula sheets prevents accidental formula overwrites during routine weekly data refreshes.
+Export standard CSV reports from **Cin7 Core** or **Cin7 Omni**, confirm column alignment with the documented field layout, and use **Paste Values** into the three isolated input tabs:
 
-### Step 3: Audit the Executive KPI Dashboard, Channel Margins & Exception Flags
-Ensure Excel calculation mode is set to **Automatic** so the dynamic-array engine updates all analytical tables:
+- **`Import_Sales`:** Order-line sales history (order number, date, channel, customer, SKU, quantity, selling price, currency, line discount).
+- **`Import_Inventory`:** Multi-warehouse inventory snapshot (SKU, product name, category, warehouse, physical quantity, reserved quantity, incoming purchase quantity, reference unit cost).
+- **`Import_Purchases`:** Purchase receipt lines (PO number, receipt date, supplier, SKU, received quantity, unit purchase price, settlement currency).
 
-1. Open `Executive_Dashboard` for a consolidated C-level summary of total revenue, estimated COGS, gross profit, gross margin %, budget attainment, total inventory valuation, inventory turnover days, tied-up working capital, and your **Top 5 Profit-Contributing SKUs**.
-2. Review `Exception_Report` to triage flagged SKUs requiring immediate price increases, supplier renegotiation, or inventory liquidation.
-3. Drill into `Sales_Analytics` for SKU and channel contribution breakdowns, `Inventory_Analytics` for ABC/DOS stock health matrices, and `Data_Cleaning` to resolve master-data anomalies (such as unmapped SKUs or missing cost records).
+### Step 3: Inspect Data Quality, KPIs & Prioritized Exceptions (`Data_Cleaning`, `Executive_Dashboard`, `Exception_Report`)
 
-### Step 4: Transition from Browser Testing to Recurring Monthly Reviews in Excel
-While the **[Interactive Browser Preview](https://hyvoid.github.io/cin7-excel-reporting-template/)** lets you inspect the analytical layout in a single session, ongoing inventory control and financial reconciliation require persistent local records.
+With Excel calculation set to **Automatic**, review the calculated outputs in sequence:
 
-To run this workflow on your own company data every week or month, **[Download the Reusable Cin7 Excel Reporting Template (.xlsx)](https://theseusworkshop.com/l/ykwzbo?utm_source=github&utm_medium=GitHub%20README&utm_campaign=readme%20new%20launch&utm_content=cin7-excel-reporting-template)**. With the standalone Excel workbook, your team can archive monthly snapshots for month-over-month margin tracking, customize threshold parameters offline, and distribute audit-ready `.xlsx` files across purchasing, warehouse, and executive leadership.
+1. Check **`Data_Cleaning`** for master-data anomalies (unmatched SKUs or missing cost references) before relying on aggregate totals.
+2. Open **`Executive_Dashboard`** for total net sales, estimated COGS, gross profit, gross margin %, budget attainment, total inventory valuation, turnover days, slow-moving/overstock exposure, high-priority exception count, and your **Top 5 Profit-Contributing SKUs**.
+3. Open **`Exception_Report`** to triage negative margins, stockout risks, overstock traps, and PO cost spikes, then drill into **`Sales_Analytics`** and **`Inventory_Analytics`** for SKU- and channel-level details.
+
+### Step 4: Archive & Repeat on Your Weekly or Monthly S&OP Cadence
+
+Save a dated local copy of the workbook after each review cycle so purchasing, warehouse, and finance leads share a consistent historical record without modifying Cin7's live accounting ledger.
+
+> **Browser Demo vs. Full Excel Scope:** You can preview the sample dashboard, ABC inventory tiers, and exception layout in the [Interactive Browser Trial Experience](https://hyvoid.github.io/cin7-excel-reporting-template/). Loading your own Cin7 CSV exports, customizing currency/threshold rules in `Parameters`, and maintaining recurring offline records require the [Excel Workbook (`.xlsx`)](https://theseusworkshop.com/l/ykwzbo?utm_source=github&utm_medium=GitHub%20README&utm_campaign=readme%20new%20launch&utm_content=cin7-excel-reporting-template).
 
 ---
 
 ## The Business Logic & Methodology
 
-Standard ERP reports fail decision-makers because they present operational logs (what happened in a single module) rather than relational unit economics (how purchasing costs, warehouse velocity, and channel fees interact). **Cin7 Business Performance Analyzer** applies six quantitative methods to solve specific commercial problems:
+### The Industry Logic Behind Cin7 Margin & Inventory Control (and 4 Costly Blind Spots)
 
-### 1. Relational SKU Normalization & Three-Way Data Matching
-- **Commercial Problem:** In Cin7 exports, SKU codes frequently contain trailing spaces, case-sensitivity mismatches, or orphan transactions (e.g., a product sold in `Import_Sales` that lacks a corresponding receipt in `Import_Purchases` or stock record in `Import_Inventory`).
-- **Analytical Method:** The `Data_Cleaning` layer strips formatting noise (`TRIM`/`UPPER` normalization) and performs three-way relational validation across sales, inventory, and purchasing tables. It explicitly flags uncosted sales lines and zero-price anomalies so gross profit totals are never artificially inflated by missing cost inputs.
+> **Core Principle:** An ERP excels at recording individual transactions, not connecting commercial cause and effect. Reliable inventory and pricing decisions require evaluating **purchase cost movement**, **unallocated stock availability**, **sales velocity**, and **channel fee structure** on the same SKU record.
 
-### 2. Dual-Valuation COGS & Purchase Price Variance (WAC vs. Latest Cost)
-- **Commercial Problem:** Relying solely on historical Weighted-Average Cost (WAC) masks recent supplier price increases during inflationary periods, leading sales teams to underprice renewal orders.
-- **Analytical Method:** The toolkit calculates both the historical **Weighted-Average Purchase Cost** ($\sum \text{Total PO Spend} / \sum \text{Total Units Received}$) and extracts the **Latest Chronological Unit Purchase Cost** per SKU, standardized into your base reporting currency. By measuring the percentage spread ($\frac{\text{Latest Cost} - \text{WAC}}{\text{WAC}}$), the model isolates forward-looking margin compression before old inventory batches sell through.
+Wholesale, distribution, and omnichannel teams using Cin7 commonly run into four analytical blind spots when reviewing native module exports separately:
 
-### 3. Fee-Adjusted Channel Contribution Modeling
-- **Commercial Problem:** E-commerce and omnichannel brands frequently scale top-line revenue on third-party marketplaces while losing net cash once platform commissions and transaction fees are deducted.
-- **Analytical Method:** Beyond gross profit ($\text{Revenue} - \text{Estimated COGS}$), the `Sales_Analytics` engine deducts a configurable **Platform Fee Allowance** specific to each sales channel. This approximates **Contribution Margin Level 2 (CM2)**, allowing leadership to compare high-margin B2B wholesale orders directly against high-fee marketplace volume.
+#### 1. The "Top-Line Revenue Illusion" Blind Spot
 
-### 4. Available-to-Promise (ATP) Isolation vs. Physical Stock on Hand
-- **Commercial Problem:** Treating physical warehouse counts as sellable inventory leads to double-allocation, backorders, and distorted working-capital ratios. For example, if a warehouse holds 100 physical units but 80 units are committed to open sales orders, only 20 units remain freely available prior to safety-stock deductions.
-- **Analytical Method:** Multi-warehouse inventory records are aggregated by SKU while strictly segregating **Physical Stock** from **Allocated Stock** ($\text{Unallocated Stock} = \max(0, \text{Physical SOH} - \text{Allocated Units})$). Working capital valuation is then computed across both total physical holdings and tied-up slow-moving stock.
+- **What happens in practice:** A purchasing manager increases reorder quantities for a top-selling SKU because it leads monthly sales reports at $100{,}000$ in revenue.
+- **Why the common approach fails:** Revenue rankings ignore matched unit COGS and marketplace fees. In an illustrative comparison, Product A generating $100{,}000$ in net sales against $85{,}000$ in COGS yields $15{,}000$ gross profit ($15\%$ margin), while Product B generating $60{,}000$ against $30{,}000$ in COGS yields $30{,}000$ gross profit ($50\%$ margin).
+- **The consequence:** Working capital flows into high-volume, thin-margin items while higher-contribution products are under-funded—and marketplace commissions can push marginal SKUs into net loss.
+- **How this workbook addresses it:** `Margin_Engine` and `Sales_Analytics` match every sales line to a base-currency cost benchmark and apply configurable channel platform-fee allowances so products and channels are ranked by gross profit and fee-adjusted contribution.
 
-### 5. Composite ABC Pareto Valuation & Days of Supply (DOS) Matrix
-- **Commercial Problem:** Warehouse managers cannot treat all SKUs equally; cutting inventory across the board starves high-margin bestsellers while leaving dead stock untouched.
-- **Analytical Method:** The model pairs **ABC Pareto Value Classification** (ranking SKUs by cumulative inventory value contribution, typically A = top 70–80%, B = next 15–20%, C = bottom 5–10%) with **Daily Sales Velocity** ($\text{Units Sold} / \text{Analysis Period Days}$) to derive **Days of Supply** ($\text{DOS} = \text{Unallocated Stock} / \text{Daily Velocity}$). Cross-referencing ABC tiers with DOS thresholds automatically pinpoints high-capital dead stock (`Class A + Overstock/Slow-Moving`) versus urgent replenishment priorities (`Class A + Low DOS`).
+#### 2. The "Physical Stock vs. Available-to-Promise" Blind Spot
 
-### 6. Rule-Based Management-by-Exception Triaging
-- **Commercial Problem:** Reviewing 5,000+ SKU rows manually each week causes decision fatigue and missed operational risks.
-- **Analytical Method:** The `Exception_Report` uses deterministic boolean logic to evaluate every active SKU against your `Parameters` thresholds. Only SKUs violating one or more commercial rules (Negative Margin, Below-Target Margin, Stockout Risk, Overstock Capital Trap, or Material Cost Spike) surface in the exception queue, paired with a calculated priority tier (`High`, `Medium`, `Low`) and a prescribed operational action.
+- **What happens in practice:** A sales rep confirms a large wholesale order because the warehouse snapshot shows $100$ physical units on hand.
+- **Why the common approach fails:** Physical stock counts include units already reserved for open customer orders. If $80$ of those $100$ physical units are already allocated, only $20$ unreserved units remain available prior to safety-stock rules.
+- **The consequence:** Teams oversell committed inventory, trigger preventable backorders, and misstate true free working capital.
+- **How this workbook addresses it:** `Data_Cleaning` and `Inventory_Analytics` aggregate multi-warehouse stock while strictly separating **Physical Stock**, **Reserved Stock**, and **Incoming Stock**, computing unreserved physical availability as $\text{Physical Stock} - \text{Reserved Stock}$.
 
----
+#### 3. The "Delayed Supplier Price Creep" Blind Spot
 
-## Why I Built This Cin7 Analytical Framework
+- **What happens in practice:** A supplier raises unit pricing on the latest purchase receipt from $20$ to $24$ ($+20\%$), while the company's ERP average cost moves slowly because older stock still sits in the warehouse.
+- **Why the common approach fails:** Reviewing only historical Weighted-Average Cost (WAC) conceals recent supplier inflation until older batches sell through and quarterly gross margin drops.
+- **The consequence:** Sales teams keep quoting outdated list prices below replacement-cost margin targets.
+- **How this workbook addresses it:** `Cost_Engine` tracks both historical **Weighted-Average Purchase Cost** and **Latest Recorded Purchase Cost** in base currency, calculating cost variance as:
+  $$\text{Cost Variance Rate} = \frac{\text{Latest Unit Cost} - \text{Reference Unit Cost}}{\text{Reference Unit Cost}}$$
+  and flagging absolute variances exceeding the configured threshold (`15%` example default) in `Exception_Report`.
 
-An ERP system excels at recording transactions, enforcing order workflows, and maintaining audit trails. However, operational transaction logs rarely translate directly into commercial clarity.
+#### 4. The "Blanket Inventory Cut" Blind Spot (Capital Tied Up in Dead Stock)
 
-In daily wholesale, manufacturing, and e-commerce operations, three blind spots repeatedly hurt cash flow:
-1. A SKU ranks as a top seller in revenue reports, yet its landed purchase cost leaves virtually zero gross profit.
-2. A warehouse report shows ample stock on hand, yet 80% of those units are already allocated to open wholesale orders—leaving the team exposed to immediate stockouts on new commitments.
-3. A supplier quietly raises unit prices by 14% on the latest purchase order, and the increase stays buried in receiving logs until quarterly gross margins drop.
-
-I built **Cin7 Business Performance Analyzer** to connect those three datasets inside a transparent, repeatable Excel framework. Every formula, cost assumption, and threshold parameter remains visible and auditable by your team. When the workbook triggers an exception warning, it serves as a structured prompt for your buyers, planners, or pricing managers to investigate the underlying Cin7 record and act with evidence.
+- **What happens in practice:** When cash tightens, management tells planners to reduce inventory across the board or manually scans thousands of warehouse rows to spot overstock.
+- **Why the common approach fails:** Treating every SKU identically starves fast-moving A-class revenue drivers while leaving high-capital, zero-velocity slow movers untouched across multiple warehouses.
+- **The consequence:** Cash remains locked in stagnant stock while bestsellers suffer stockouts.
+- **How this workbook addresses it:** `Inventory_Analytics` pairs **ABC Pareto value classification** (cumulative inventory value share) with **Average Daily Sales** and **Days of Supply (DOS)** to isolate high-value overstock/slow movers separately from urgent A-class replenishment risks.
 
 ---
 
-## Common Cin7 ERP Reporting Bottlenecks vs. Automated Excel Analysis
+### Why Understanding Cin7 Unit Economics Is Easy — But Applying It Yourself Breaks Down
 
-| Cin7 ERP Reporting Bottleneck | Manual CSV Export & Native Report Limitations (Without This Tool) | Automated Excel Template & SKU Reconciliation (With This Tool) |
+The individual formulas for gross margin, days of supply, and purchase variance are straightforward. Maintaining them reliably across recurring Cin7 CSV exports in an ad-hoc spreadsheet breaks down because six operational variables constantly interact:
+
+| Interacting Factor | What Goes Wrong in a DIY Spreadsheet / Manual Process | How This Workbook Handles It |
 | :--- | :--- | :--- |
-| **Disconnected Sales, SOH & PO Exports** | Analysts download separate Sales, Stock on Hand, and Purchase CSVs, spending hours writing fragile `VLOOKUP` or `XLOOKUP` formulas that break every month. | A unified paste-values workflow ingests all three Cin7 exports and automatically reconciles metrics across a standardized SKU master list. |
-| **Revenue Illusion & Hidden Negative Margins** | Top-line sales reports celebrate high-volume SKUs while masking items sold below replacement cost or below target gross margin thresholds. | Line-level sales revenue, estimated unit COGS, gross profit ($), and gross margin (%) are audited side-by-side against configurable profitability targets. |
-| **Overstated Warehouse Availability (SOH vs. ATP)** | Teams mistake total physical warehouse stock for sellable inventory, triggering overselling and customer backorders on committed stock. | Physical stock and allocated order quantities are consolidated separately across all warehouses, isolating true **Unallocated Stock** for new orders. |
-| **Working Capital Trapped in Dead Stock** | High-cost, zero-velocity SKUs sit unnoticed in multi-warehouse listings, draining cash flow and inflating holding costs. | Automated **Inventory Valuation ($)**, **Days of Supply (DOS)**, **Turnover Days**, and **ABC classifications** isolate slow-moving and overstocked cash traps. |
-| **Unnoticed Supplier Price Creep (PO Variance)** | Comparing a supplier's latest invoice price against historical average cost requires manual line-by-line inspection across past purchase receipts. | Automated variance calculations benchmark **Weighted-Average Cost (WAC)** against the **Latest Recorded PO Cost**, flagging material cost spikes instantly. |
-| **Unfiltered ERP Data Dumps & Analysis Paralysis** | Managers manually filter thousands of spreadsheet rows each Monday to figure out which pricing or purchasing fires to put out first. | A consolidated **Exception Report** groups margin deficits, stockout alerts, and PO cost variances with priority rankings and recommended actions. |
+| **Dirty SKUs & Multi-Warehouse Grain** | Trailing spaces, lowercase/uppercase mismatches, and multiple warehouse rows per SKU cause `VLOOKUP` / `XLOOKUP` misses or duplicated stock sums across Sales, Inventory, and Purchases. | Centralizes `UPPER(TRIM(...))` SKU standardization and multi-warehouse `SUMIFS` consolidation inside `Data_Cleaning` before downstream matching. |
+| **Mixed Transaction Currencies & Discounts** | Selling or buying in USD, EUR, and base currency—alongside line-level discounts—leads to silent mixed-currency sums or double-applied discounts. | Applies centralized exchange rates (`Parameters` `C5:C6`) consistently in `Cost_Engine` and `Margin_Engine` with explicit net-revenue and currency conventions. |
+| **Missing Cost History Returning "100% Margin"** | A newly launched SKU with sales lines but no purchase receipts defaults to zero COGS in naive lookup formulas, inflating gross profit to $100\%$. | Separates weighted-average purchase cost, reference unit cost, and approved standard cost in `Cost_Engine` and flags master-data/cost gaps in `Data_Cleaning` and `Exception_Report`. |
+| **Zero-Sales Division in Days of Supply** | Dividing unreserved stock by zero observed period sales returns `#DIV/0!` or a misleading `0` days of supply, hiding stagnant dead stock. | Applies controlled zero-velocity handling in `Inventory_Analytics` (e.g., classifying stocked items with zero sales as slow-moving / `No Recent Sales`) rather than breaking calculations. |
+| **Dynamic ABC Ranking Across Changing Catalogs** | Adding new SKUs forces manual re-sorting, re-dragging cumulative sum percentages, and rebuilding chart ranges every month. | Uses dynamic-array functions (`UNIQUE`, `FILTER`, `SORTBY`, `SCAN`, `MAP`, `LAMBDA`) so SKU lists, cumulative ABC value shares, and rankings expand automatically. |
+| **Scattered Thresholds & Alert Fatigue** | Hard-coding margin targets ($35\%$), DOS cutoffs ($15$ / $90$ days), and variance limits ($15\%$) inside individual cell formulas makes policy updates fragile across thousands of rows. | Centralizes all 14 thresholds in `Parameters` (`C4:C17`) and rolls violations into one deterministic `Exception_Report` with priority rankings. |
 
 ---
 
-## Who This Is For: Role-Specific Cin7 Reporting Workflows & Use Cases
+### Everyday DIY Cin7 Spreadsheets vs. This Workbook
 
-This toolkit is engineered for specific operational roles searching for a repeatable **Cin7 reporting template** or **inventory margin calculator**:
+Operations analysts can build custom lookup sheets from Cin7 CSVs given enough time. The practical difference is repeatability, auditability, and error control across monthly S&OP cycles:
 
-- **SMB Owners, Founders & Fractional CFOs (`Cin7 Executive KPI & Working Capital Dashboard`):**
-  - *Operational Use Case:* Conducting monthly financial reviews, monitoring gross-profit budget attainment, auditing total cash tied up in slow-moving inventory, and identifying the top 5 profit-driving SKUs without waiting on custom BI development.
-- **Inventory Planners & Warehouse Operations Managers (`Cin7 Inventory Health, ABC & Replenishment Template`):**
-  - *Operational Use Case:* Auditing multi-warehouse **Stock on Hand (SOH)** versus **Allocated Stock**, calculating **Days of Supply (DOS)**, preventing stockouts on A-class bestsellers, and building liquidation lists for aged overstock.
-- **Procurement & Purchasing Managers (`Cin7 Purchase Order Cost Variance & Supplier Audit Sheet`):**
-  - *Operational Use Case:* Tracking multi-currency purchase receipts (USD, EUR, base currency), spotting supplier unit-cost inflation (`Latest PO Price vs. WAC`), and preparing data-backed vendor price renegotiations.
-- **E-Commerce & Multichannel Sales Managers (`Cin7 Channel Profitability & SKU Margin Calculator`):**
-  - *Operational Use Case:* Comparing true product unit economics across Shopify, Amazon, eBay, and B2B wholesale portals after accounting for channel fee allowances, and pruning negative-margin SKUs from active catalogs.
-- **ERP Business Analysts & Operations Consultants (`Cin7 CSV Data Cleaning & Reconciliation Workbook`):**
-  - *Operational Use Case:* Replacing ad-hoc weekly spreadsheet wrangling with a standardized, error-checked Excel template that cleans dirty SKU exports and delivers boardroom-ready exception reports in under 15 minutes.
-
-### Who This Toolkit Is NOT Designed For
-To set accurate expectations before you download, this workbook does **not** serve:
-- **Companies seeking a full ERP replacement:** This is an analytical companion layer for existing Cin7 Core / Cin7 Omni data, not a transactional order-management or warehouse-execution system.
-- **Teams requiring live API streaming:** The workflow relies on periodic CSV/Excel exports (weekly, bi-weekly, or monthly) rather than real-time webhook synchronization.
-- **Statutory GAAP/IFRS general-ledger audits:** Profit figures represent operational estimates based on recorded purchase receipts and configurable channel fee allowances; they do not replace full landed-cost accounting reconciliations covering freight bills, customs duties, tax rebates, customer returns, and warehouse overhead allocations.
-- **Automated PO execution:** The toolkit flags stockout risks and cost exceptions for human review; it does not automatically transmit purchase orders to suppliers.
+| Real-World Challenge | Common DIY / Manual CSV Approach | How This Workbook Handles It |
+| :--- | :--- | :--- |
+| **Combining Sales, SOH & PO Exports** | Downloading three CSVs each month and rebuilding or extending fragile lookup columns directly next to raw pasted rows. | Isolates raw data (`Import_Sales`, `Import_Inventory`, `Import_Purchases`) from calculation layers (`Data_Cleaning`, `Cost_Engine`, `Margin_Engine`) so paste-values updates never overwrite formulas. |
+| **Spotting Margin & Supplier Cost Drift** | Reviewing top-line sales separately from purchase receiving logs, discovering margin compression only after monthly accounting closes. | Benchmarks line-level sales against base-currency purchase costs and flags latest-PO vs. reference cost variances automatically. |
+| **Evaluating Multi-Warehouse Stock Exposure** | Manually summing warehouse tabs and guessing which items are overstocked or oversold. | Consolidates physical, reserved, and incoming stock per SKU and pairs unallocated ATP with ABC value classes and Days of Supply. |
+| **Running Weekly S&OP Exception Meetings** | Filtering thousands of rows manually on Monday morning to assemble a purchasing and pricing agenda. | Consolidates negative/low margins, stockouts, overstock traps, and PO cost spikes into one prioritized `Exception_Report` and `Executive_Dashboard`—while keeping final pricing, ordering, and ERP edits under your team's control. |
 
 ---
 
-## When to Use This Cin7 Analyzer: High-Impact Operational Scenarios
+## Who Uses It & Supported Scenarios
 
-Teams typically deploy the **Cin7 Business Performance Analyzer** during four recurring business workflows:
+### Intended Users
 
-1. **Weekly Sales & Operations Planning (S&OP) Meetings:** Import the past 30 or 90 days of Cin7 exports every Monday morning to align purchasing, warehouse, and sales leads around a single `Exception_Report`.
-2. **Pre-Reorder Supplier Cost & Margin Audits:** Before approving a large replenishment purchase order in Cin7, check whether recent supplier price hikes have pushed the SKU's projected gross margin below your company threshold.
-3. **Quarterly Dead-Stock Liquidation & SKU Rationalization:** Filter `Inventory_Analytics` by `Overstock` and `Slow-Moving` flags to identify exact dollar amounts trapped in stagnant SKUs, freeing up working capital via targeted clearance promotions.
-4. **Annual Price-List Resets & Marketplace Fee Reviews:** Adjust the `Channel_Fee_Allowance` and exchange rate parameters to stress-test how marketplace commission increases or currency swings impact your bottom-line SKU profitability.
+- **SMB Owners, Founders & Fractional CFOs:** Review gross-profit budget attainment, working-capital exposure in slow-moving inventory, and Top 5 profit-contributing SKUs without deploying custom BI infrastructure.
+- **Inventory Planners & Warehouse Operations Managers:** Audit multi-warehouse SOH vs. reserved stock, monitor Days of Supply (DOS) and ABC classifications, protect A-class availability, and build targeted overstock clearance lists.
+- **Procurement & Purchasing Managers:** Track multi-currency purchase receipts, detect supplier unit-cost creep (`Latest PO Price vs. Reference Cost`), and prepare evidence-backed vendor negotiations.
+- **E-Commerce & Multichannel Sales Managers:** Compare SKU and channel contribution across Shopify, Amazon, eBay, and B2B wholesale after configurable platform-fee allowances.
+- **ERP Business Analysts & Operations Consultants:** Replace ad-hoc Cin7 spreadsheet wrangling with a standardized, auditable Excel pipeline that flags data anomalies cleanly.
 
-> **Technical Prerequisites & Data Quality Note:** No advanced Excel macro or VBA knowledge is required. The browser preview runs instantly online, and the `.xlsx` workbook requires only standard Microsoft Excel (supporting dynamic-array functions) and basic familiarity with exporting CSV files from Cin7 and pasting values. Output accuracy depends directly on the completeness of your Cin7 source exports and the validity of your configured exchange rates and threshold assumptions.
+### Supported Scenarios
 
----
+- **Weekly or Monthly S&OP Reviews:** Refresh the past 30 or 90 days of Cin7 exports to align sales, warehouse, and purchasing teams around one `Exception_Report`.
+- **Pre-Reorder Cost & Margin Checks:** Verify whether recent supplier price increases have compressed a SKU's margin below company policy before approving a large PO in Cin7.
+- **Quarterly Dead-Stock & Working-Capital Audits:** Filter `Inventory_Analytics` by `Overstock`, `Slow-Moving`, and `Class A` tiers to prioritize clearance actions that unlock cash.
+- **Channel Fee & FX Stress-Testing:** Adjust `Parameters` exchange rates and channel platform-fee allowances to evaluate margin resilience before resetting price lists.
 
-## About the Creator
+### Scope Boundaries & Limitations
 
-I design lightweight, decision-focused analytical tools for wholesale, manufacturing, and e-commerce operators who are tired of drowning in disconnected ERP spreadsheets. Every toolkit is built around one governing question: **What exact operational numbers must be brought together so management can make the next purchasing, pricing, or inventory decision with confidence?**
+This workbook is an **offline operational decision-support companion for Cin7 Core and Cin7 Omni CSV exports**. Out of the box, it is **not** intended for:
 
-The **Cin7 Business Performance Analyzer** applies this methodology to SKU profitability, working-capital exposure, and supplier cost control—giving your team immediate visibility from the Cin7 data you already own.
-
-- 🌐 **[Preview the Cin7 Web Analyzer in Your Browser](https://hyvoid.github.io/cin7-excel-reporting-template/)**
-- 📥 **[Get the Full Reusable Excel Workbook (.xlsx)](https://theseusworkshop.com/l/ykwzbo?utm_source=github&utm_medium=GitHub%20README&utm_campaign=readme%20new%20launch&utm_content=cin7-excel-reporting-template)**
-
+- **Replacing your ERP:** It does not manage live order fulfillment, pick/pack warehouse execution, or automated purchase-order transmission to suppliers.
+- **Live API / Webhook Synchronization:** Data intake relies on periodic CSV exports pasted into the `Import_` tabs rather than real-time Cin7 API connectors.
+- **Statutory GAAP / IFRS Accounting Audits:** Estimated COGS and channel contribution figures are operational management estimates based on recorded purchase receipts and configurable fee allowances; they do not replace reconciled general-ledger financials incorporating freight bills, customs duties, tax rebates, customer returns, write-offs, or warehouse overhead allocations.
+- **Excel Compatibility & Volume Limits:** Uses modern dynamic-array and lambda functions (`UNIQUE`, `FILTER`, `SORT`, `SORTBY`, `XLOOKUP`, `LET`, `SCAN`, `MAP`, `LAMBDA`). Requires **Microsoft 365** or **Excel 2024** (or Excel for the Web / a compatible spreadsheet engine supporting `LAMBDA`, `MAP`, and `SCAN`); Excel 2016, 2019, and perpetual Excel 2021 without `MAP`/`SCAN`/`LAMBDA` support are not compatible. Designed for up to **50,000 rows per source table** (recommended combined total below **100,000 rows**).
 
 ---
 
 ## Technical Details
 
 <details>
-<summary>For technical reviewers, Excel practitioners, and collaborators</summary>
-
+<summary><strong>For technical reviewers, Excel practitioners, and collaborators (12-worksheet architecture, parameters, formulas, validation rules, and troubleshooting)</strong></summary>
 
 ### Workbook Architecture
 
-The workbook is designed as a one-way data pipeline with five functional layers and 12 worksheets. Raw inputs are separated from calculations, analytical outputs, and management reporting to reduce accidental overwrites and make the calculation path easier to inspect.
+The workbook is structured as a one-way data pipeline across five functional layers and **12 worksheets**, separating raw CSV inputs from calculations, analytical outputs, and executive reporting.
 
 | Layer | Worksheet | Primary Responsibility | Key Outputs |
-|---|---|---|---|
-| Navigation | `Instructions` | Explain the workbook structure, operating sequence, and input/output conventions | Usage guidance |
-| Configuration | `Parameters` | Centralize currency settings, exchange rates, analysis periods, margin thresholds, inventory thresholds, ABC classification boundaries, cost-variance thresholds, and budget targets | Shared business assumptions |
-| Raw data | `Import_Sales` | Hold exported sales transaction lines | Sales quantities, prices, discounts, currencies, channels, and SKU identifiers |
-| Raw data | `Import_Inventory` | Hold an inventory snapshot | Physical stock, reserved stock, incoming stock, product attributes, and reference unit costs |
-| Raw data | `Import_Purchases` | Hold purchase-receipt details | Received quantities, purchase prices, suppliers, dates, and currencies |
-| Data preparation | `Data_Cleaning` | Standardize SKU identifiers and consolidate inventory records across warehouses | Canonical SKU list, consolidated stock quantities, master-data status |
-| Cost engine | `Cost_Engine` | Convert purchase amounts to the base currency and calculate purchasing-cost benchmarks | Weighted-average purchase cost, approved standard unit cost, latest purchase cost, cost variance |
-| Margin engine | `Margin_Engine` | Normalize sales records, convert net sales to the base currency, match costs, and calculate line-level profitability | Net revenue, cost of goods sold (COGS), gross profit, gross margin |
-| Inventory analysis | `Inventory_Analytics` | Evaluate available stock, inventory value, sales velocity, days of supply, turnover, ABC classification, and inventory health | Stock exposure and replenishment or overstock signals |
-| Sales analysis | `Sales_Analytics` | Aggregate profitability by SKU and sales channel | SKU margin rankings, profitability ratings, channel contribution |
-| Exception monitoring | `Exception_Report` | Consolidate profit, inventory, and purchase-cost exceptions | Risk classification, exposure estimates, recommended actions |
-| Management reporting | `Executive_Dashboard` | Summarize company-level performance and priority items | Revenue, COGS, gross profit, gross margin, budget attainment, inventory value, risk exposure, and Top 5 profit-contributing SKUs |
+| :--- | :--- | :--- | :--- |
+| Navigation | `Instructions` | Document workbook structure, operating sequence, and input/output conventions | Usage guidance |
+| Configuration | `Parameters` | Centralize currency settings, FX rates, analysis period, margin/inventory/ABC/variance thresholds, and budget target | Shared business assumptions (`C4:C17`) |
+| Raw Data | `Import_Sales` | Hold exported Cin7 sales order lines | Quantities, selling prices, discounts, currencies, channels, original SKUs |
+| Raw Data | `Import_Inventory` | Hold multi-warehouse inventory snapshot | Physical, reserved, and incoming quantities; product attributes; reference unit costs |
+| Raw Data | `Import_Purchases` | Hold purchase-receipt lines | Received quantities, purchase unit prices, suppliers, receipt dates, currencies |
+| Data Preparation | `Data_Cleaning` | Standardize SKU identifiers and consolidate multi-warehouse inventory | Canonical SKU list, consolidated stock quantities, master-data consistency status |
+| Cost Engine | `Cost_Engine` | Convert purchase amounts to base currency and compute cost benchmarks | Weighted-average purchase cost, approved standard unit cost, latest purchase cost, cost variance |
+| Margin Engine | `Margin_Engine` | Normalize sales lines, convert net sales to base currency, match unit costs | Net revenue, COGS, line gross profit, line gross margin |
+| Inventory Analysis | `Inventory_Analytics` | Evaluate unallocated stock, valuation, velocity, DOS, turnover, ABC class, health status | Stock exposure and replenishment / overstock signals |
+| Sales Analysis | `Sales_Analytics` | Aggregate profitability by SKU and sales channel | SKU margin rankings, profitability ratings, fee-adjusted channel contribution & ranking |
+| Exception Monitoring | `Exception_Report` | Consolidate profit, inventory, and purchase-cost exceptions | Risk labels, exposure estimates, priority tier, recommended actions |
+| Management Reporting | `Executive_Dashboard` | Summarize company-level performance and priorities | Revenue, COGS, gross profit, margin %, budget attainment, inventory value, turnover days, risk exposure, Top 5 profit SKUs |
 
 ### Data Flow
 
 ```text
-Parameters
+Parameters (C4:C17)
     │
-    ├── Currency and exchange-rate settings
-    ├── Analysis period and profitability thresholds
-    ├── Inventory and ABC thresholds
-    └── Purchase-cost variance threshold and gross-profit budget
+    ├── Currency & FX rates
+    ├── Analysis period & profitability thresholds
+    ├── Inventory & ABC thresholds
+    └── Purchase-cost variance threshold & gross-profit budget
             │
             ▼
-Raw Cin7 Exports
+Raw Cin7 CSV Exports (Paste Values)
     ├── Import_Sales
     ├── Import_Inventory
     └── Import_Purchases
             │
             ▼
-Data Preparation and Cost Calculation
+Data Preparation & Core Engines
     ├── Data_Cleaning
     ├── Cost_Engine
     └── Margin_Engine
@@ -248,525 +230,172 @@ Analytical Outputs
 Executive_Dashboard
 ```
 
-The intended direction is from source data to calculated outputs. Users maintain the raw exports and business parameters; downstream worksheets derive their results from those inputs.
+### Input & Output Contract
 
-The workbook specification uses modern Excel dynamic-array functions, including `UNIQUE`, `FILTER`, `SORT`, `SORTBY`, `XLOOKUP`, `SUMIFS`, `LET`, `SCAN`, `MAP`, and `LAMBDA`. Formula-generated ranges are designed to expand automatically when source records or distinct SKUs increase, subject to Excel compatibility and available worksheet space.
-
-### Input and Output Contract
-
-#### Global Parameters
-
-The `Parameters` worksheet provides a centralized configuration area. The specification places 14 business parameters in `C4:C17`.
+#### Global Parameters (`Parameters` `C4:C17`)
 
 | Cell | Parameter | Example Default | Purpose |
-|---|---|---:|---|
-| `C4` | Base currency symbol | User-defined | Controls currency labels and display conventions |
+| :--- | :--- | ---: | :--- |
+| `C4` | Base currency symbol | User-defined | Controls currency display labels |
 | `C5` | USD-to-base-currency exchange rate | `1.0000` | Converts USD-denominated transactions |
 | `C6` | EUR-to-base-currency exchange rate | `1.0800` | Converts EUR-denominated transactions |
-| `C7` | Analysis period in days | `90` | Sets the sales observation period |
-| `C8` | Target gross-margin benchmark | `35%` | Defines the target profitability level |
-| `C9` | Minimum acceptable gross margin | `10%` | Identifies low-margin products |
-| `C10` | Channel platform-fee rate | `5%` | Estimates channel contribution after the configured fee |
-| `C11` | Low-stock warning threshold | `15` days | Flags inventory with limited days of supply |
-| `C12` | Overstock threshold | `90` days | Flags inventory with excessive days of supply |
-| `C13` | Slow-moving inventory sales threshold | `0` units | Helps identify stocked SKUs with insufficient observed sales |
-| `C14` | ABC A-class cumulative value threshold | `70%` | Defines the first inventory-value classification boundary |
-| `C15` | ABC B-class cumulative value threshold | `90%` | Defines the second inventory-value classification boundary |
-| `C16` | Purchase-cost variance threshold | `15%` | Flags material changes in purchasing cost |
-| `C17` | Monthly gross-profit budget target | `500,000` | Provides the target used in budget-attainment reporting |
-
-These are example defaults from the implementation specification, not universal operating benchmarks. They should be reviewed against the company's actual commercial policies and reporting requirements.
-
-**Currency convention:** `C4` controls the displayed base-currency symbol. The exchange-rate values in `C5` and `C6` must be configured consistently with that base currency. The example rates are not live foreign-exchange quotes.
-
-#### Raw Data Inputs
-
-The input worksheets are intended to hold source records rather than user-maintained calculations.
-
-| Worksheet | Required Business Fields |
-|---|---|
-| `Import_Sales` | Sales order number, sales date, channel, customer, original SKU, quantity, unit selling price, transaction currency, line discount rate |
-| `Import_Inventory` | Original SKU, product name, category, warehouse, physical quantity, reserved quantity, incoming purchase quantity, reference unit cost |
-| `Import_Purchases` | Purchase order number, receipt date, supplier, original SKU, received quantity, purchase unit price, settlement currency |
-
-The source specification defines nine sales fields, eight inventory fields, and seven purchase fields. Actual Cin7 exports may use different column names or include additional fields. The import layout must therefore be aligned with the intended source-export structure before routine use.
-
-#### Key Analytical Outputs
-
-| Worksheet | Principal Output Fields |
-|---|---|
-| `Data_Cleaning` | Standard SKU, standard product name and category, consolidated physical/reserved/incoming quantities, master-data consistency status |
-| `Cost_Engine` | Total received quantity, base-currency purchase amount, weighted-average purchase unit cost, reference unit cost, approved standard unit cost, latest purchase unit cost, purchase-cost variance |
-| `Margin_Engine` | Normalized order details, valid sales quantity, applied exchange rate, net sales revenue, matched unit cost, COGS, line gross profit, line gross margin |
-| `Inventory_Analytics` | Available inventory, inventory value, period sales quantity, average daily sales, days of supply, turnover, cumulative inventory-value share, ABC class, inventory-health status |
-| `Sales_Analytics` | SKU revenue, COGS, gross profit, gross margin, gross-profit contribution, profitability rating, channel revenue and costs, channel contribution after configured platform fees, channel ranking |
-| `Exception_Report` | SKU exception labels, inventory and cost flags, estimated risk exposure, priority classification, recommended management action |
-| `Executive_Dashboard` | Total net sales, COGS, gross profit, gross margin, gross-profit budget attainment, inventory value, inventory-turnover days, slow-moving and overstock exposure, high-priority exception count, Top 5 profit-contributing SKUs |
-
-### Decision Framework: Five Analytical Questions
-
-The workbook is designed to connect five operational questions rather than treat each report as an isolated dashboard.
-
-1. **Are the underlying records comparable?** SKU normalization and consolidated inventory data help reduce inconsistencies caused by formatting differences and multiple warehouse records.
-2. **What is each product's estimated gross-profit contribution?** Sales revenue is normalized to the base currency and matched against a calculated unit-cost benchmark.
-3. **Where is working capital tied up?** Inventory value, days of supply, turnover, and ABC classification identify products that deserve different levels of purchasing and stock-control attention.
-4. **Which exceptions need action first?** Profitability, inventory-health, and purchase-cost signals are consolidated into a prioritized exception list.
-5. **What should management review first?** The executive dashboard combines overall results with budget attainment, inventory exposure, and high-contribution products.
-
-These questions are connected, but their outputs are not interchangeable. Gross profit is not the same as operating profit or cash flow; inventory value is not the same as recoverable cash; and a channel contribution estimate is not a complete channel-level profit-and-loss statement.
-
-### Analytical Traps and Corrective Logic
-
-The following examples illustrate the decision risks the framework is intended to reduce. They are analytical scenarios, not claims about any particular company's actual results.
-
-#### Trap 1: Treating Sales Revenue as Product Profitability
-
-**Decision:** Increase purchasing for a high-revenue SKU.
-
-**Hidden flaw:** The decision relies on sales volume or revenue without checking the cost assigned to the units sold.
-
-Suppose a product generates 100,000 in net sales and has 85,000 in matched COGS. Its gross profit is 15,000 and its gross margin is 15%. A second product generates 60,000 in net sales against 30,000 in COGS, producing 30,000 in gross profit and a 50% gross margin.
-
-| Metric | Product A | Product B |
-|---|---:|---:|
-| Net sales | 100,000 | 60,000 |
-| COGS | 85,000 | 30,000 |
-| Gross profit | 15,000 | 30,000 |
-| Gross margin | 15% | 50% |
-
-Revenue alone points toward Product A. Gross-profit contribution points toward Product B.
-
-The corrected approach is to evaluate revenue, COGS, gross profit, and gross margin together before making inventory or promotional decisions. The conclusion still needs to account for demand, stock availability, and other relevant commercial costs.
-
-<details>
-<summary>Calculation reference</summary>
-
-```text
-Gross Profit = Net Sales - COGS
-
-Product A:
-100,000 - 85,000 = 15,000
-
-Product B:
-60,000 - 30,000 = 30,000
-
-Gross Margin = Gross Profit / Net Sales
-```
-
-</details>
-
-#### Trap 2: Treating Physical Stock as Available-to-Promise Stock
-
-**Decision:** Confirm a new customer order because the inventory report shows 100 units on hand.
-
-**Hidden flaw:** The report does not distinguish physical stock from stock already reserved for existing orders.
-
-Suppose a SKU has 100 physical units, 80 reserved units, and no additional available units from incoming stock. Only 20 units remain unreserved before applying any separate safety-stock policy.
-
-| Metric | Quantity |
-|---|---:|
-| Physical stock | 100 |
-| Reserved stock | 80 |
-| Unreserved physical stock | 20 |
-
-The corrected approach is to evaluate unreserved inventory rather than physical stock alone. If a business also needs to preserve a safety-stock buffer, that buffer must be incorporated into its actual availability policy rather than assumed to be reflected automatically by this calculation.
-
-This prevents sales commitments from being based on stock that has already been allocated elsewhere.
-
-<details>
-<summary>Calculation reference</summary>
-
-```text
-Available Physical Stock = Physical Stock - Reserved Stock
-
-100 - 80 = 20 units
-```
-
-The workbook also records incoming purchase quantities, but incoming stock should not be treated as physically available unless the operating policy explicitly permits that interpretation.
-
-</details>
-
-#### Trap 3: Treating a Low Purchase Price as Proof of Better Inventory Economics
-
-**Decision:** Continue buying from a supplier because its latest unit price appears attractive.
-
-**Hidden flaw:** The comparison ignores the existing cost baseline, exchange-rate conversion, or the effect of a recent purchasing-cost change on product profitability.
-
-Suppose the previous comparable unit-cost benchmark is 20 and a new receipt is recorded at 24 in the same currency and on a comparable basis. The unit cost has increased by 20%, exceeding the example 15% variance threshold.
-
-| Metric | Value |
-|---|---:|
-| Previous cost benchmark | 20 |
-| Latest purchase cost | 24 |
-| Absolute increase | 4 |
-| Relative increase | 20% |
-| Example alert threshold | 15% |
-
-The corrected approach is to verify the purchase record, compare costs on a consistent currency basis, and investigate whether the change reflects supplier pricing, currency movement, or a data-quality issue before changing prices or placing the next order.
-
-A variance alert is a prompt for investigation, not proof that the supplier has acted incorrectly or that the purchase should automatically be rejected.
-
-<details>
-<summary>Calculation reference</summary>
-
-```text
-Cost Variance Rate =
-    (Latest Purchase Cost - Previous Cost Benchmark)
-    / Previous Cost Benchmark
-
-(24 - 20) / 20 = 20%
-```
-
-The workbook's documented exception rule uses the absolute value of purchase-cost variance when comparing it with the configured threshold.
-
-</details>
-
-### Example Scenario: From Exported Records to a Management Review
-
-Consider a hypothetical business with multiple sales channels and warehouse locations. The business exports sales lines, an inventory snapshot, and purchase-receipt records from its existing system.
-
-The analysis period is set to 90 days. The example target gross margin is 35%, the low-margin threshold is 10%, the low-stock warning is 15 days of supply, and the overstock threshold is 90 days of supply.
-
-The imported records show the following results for one SKU:
-
-| Input or Calculation | Example Value |
-|---|---:|
-| Net sales in the analysis period | 100,000 |
-| Matched COGS | 85,000 |
-| Gross profit | 15,000 |
-| Gross margin | 15% |
-| Physical stock | 500 units |
-| Reserved stock | 100 units |
-| Net unreserved physical stock | 400 units |
-| Sales during the 90-day period | 900 units |
-| Average daily sales | 10 units |
-| Days of supply | 40 days |
-
-The gross margin is below the 35% target but above the 10% minimum threshold. The SKU therefore requires profitability review even though it is not necessarily classified as a low-margin exception under the configured rule.
-
-The inventory position represents approximately 40 days of supply, which falls between the example low-stock and overstock thresholds. That does not automatically establish that the inventory level is optimal: purchase lead times, demand variability, and safety-stock requirements still matter.
-
-The practical recommendation is to review the SKU's pricing, discounts, and cost assumptions while checking whether current stock coverage is appropriate for expected demand. If the product contributes substantial total gross profit, a pricing or supplier-cost review may be more appropriate than an immediate delisting decision.
-
-The dashboard supports this review by placing product profitability, inventory exposure, and exception signals in a common reporting workflow. The final decision remains dependent on verified source data and the company's operating constraints.
-
-### Formula Reference
-
-The formulas below describe the workbook's intended calculation logic. They are reference patterns rather than verified cell-by-cell formulas from a released workbook. Adapt column references to the actual worksheet layout before implementation.
-
-<details>
-<summary>1. SKU Standardization and Inventory Consolidation</summary>
-
-**Purpose:** Reduce mismatches caused by SKU formatting differences and consolidate stock records across warehouse locations.
-
-```excel
-=UPPER(TRIM(SKU_Cell))
-```
-
-This normalization pattern removes leading and trailing spaces and standardizes SKU text to uppercase. Apply the same normalization convention to sales, inventory, and purchase records before matching records across sources.
-
-```excel
-=UNIQUE(Standardized_SKU_Range)
-```
-
-Returns a distinct list of normalized SKU identifiers.
-
-**Inventory aggregation pattern:**
-
-```excel
-=SUMIFS(
-    Physical_Quantity_Range,
-    Standardized_SKU_Range,
-    Current_SKU
-)
-```
-
-Repeat the aggregation for reserved quantities and incoming quantities. The aggregation criteria must use the same normalized SKU key across all source tables.
-
-**Important:** SKU normalization can resolve differences in capitalization and surrounding spaces. It cannot reliably resolve genuinely different product identifiers, incorrect SKU assignments, or ambiguous product-master relationships. Those require source-data review.
-
-</details>
-
-<details>
-<summary>2. Purchase Cost Calculation</summary>
-
-**Purpose:** Convert purchase amounts to the configured base currency, calculate a weighted-average purchase cost, and identify changes in recent purchase costs.
-
-**Base-currency purchase amount:**
-
-```text
-Base-Currency Purchase Amount
-    = Received Quantity
-    × Purchase Unit Price
-    × Applicable Exchange Rate
-```
-
-The exchange rate must follow one consistent convention: base-currency units per unit of transaction currency. If the source data already contains base-currency values, do not convert those values a second time.
-
-**Weighted-average purchase unit cost:**
-
-```text
-Weighted-Average Unit Cost
-    = Total Base-Currency Purchase Amount
-    / Total Received Quantity
-```
-
-Calculate the numerator and denominator over the same defined population of valid purchase receipts. Exclude invalid records and handle zero or negative total quantities according to the documented input policy.
-
-**Purchase-cost variance:**
-
-```text
-Cost Variance Rate
-    = (Latest Unit Cost - Reference Unit Cost)
-    / Reference Unit Cost
-```
-
-The configured threshold identifies material deviations for investigation. A zero or missing reference cost must be treated as an unavailable comparison, not as a valid percentage variance.
-
-The specification distinguishes weighted-average purchase cost, an approved standard unit cost, and the latest purchase unit cost. Their selection and precedence should be defined explicitly in the implemented workbook; they should not be assumed to be interchangeable.
-
-</details>
-
-<details>
-<summary>3. Sales Margin Calculation</summary>
-
-**Purpose:** Calculate order-line profitability using net sales revenue and an assigned unit-cost benchmark.
-
-```text
-Net Sales Revenue
-    = Quantity
-    × Unit Selling Price
-    × (1 - Line Discount Rate)
-    × Applicable Exchange Rate
-```
-
-This pattern assumes the discount rate is represented as a decimal and that the exported unit selling price is before the line discount. If the source export already provides net line revenue, use that value instead of applying the discount a second time.
-
-```text
-Cost of Goods Sold (COGS)
-    = Valid Sales Quantity
-    × Matched Unit Cost
-```
-
-```text
-Gross Profit
-    = Net Sales Revenue - COGS
-```
-
-```text
-Gross Margin
-    = Gross Profit / Net Sales Revenue
-```
-
-Gross margin is undefined when net sales revenue is zero. The implementation should return a controlled blank or explicit status instead of dividing by zero.
-
-**Interpretation:** Gross profit measures the amount remaining after the assigned product cost. It does not, by itself, include every operating expense, fulfillment cost, marketing cost, or other expense that may be needed to determine fully loaded profitability.
-
-</details>
-
-<details>
-<summary>4. Inventory Health and ABC Classification</summary>
-
-**Purpose:** Estimate inventory availability, coverage, value exposure, and relative inventory-value contribution.
-
-```text
-Unreserved Physical Stock
-    = Physical Stock - Reserved Stock
-```
-
-If the business maintains a separate safety-stock policy, use it explicitly when determining operational availability.
-
-```text
-Average Daily Sales
-    = Units Sold During Analysis Period
-    / Analysis Period Days
-```
-
-```text
-Days of Supply
-    = Relevant Available Stock
-    / Average Daily Sales
-```
-
-When average daily sales are zero, days of supply should not be reported as zero. Use a controlled status such as `No Recent Sales` or an equivalent exception.
-
-```text
-Inventory Value
-    = Selected Stock Quantity
-    × Selected Unit Cost
-```
-
-The implementation must define which quantity and cost basis are used for inventory valuation. Physical stock, unreserved stock, and incoming stock represent different operational concepts and should not be combined without a clear policy.
-
-**ABC classification:** Rank SKUs by the selected inventory-value measure, calculate cumulative inventory value as a proportion of the total, and classify each SKU using the configured A- and B-class boundaries.
-
-The example configuration uses 70% and 90% cumulative-value thresholds. These boundaries are business settings, not universal standards. The calculation must also handle an empty inventory set or a zero total inventory value without producing invalid percentages.
-
-</details>
-
-<details>
-<summary>5. Exception Monitoring and Dashboard Metrics</summary>
-
-**Purpose:** Translate analytical results into review priorities.
-
-The specification identifies five major exception types:
-
-- Zero gross profit.
-- Negative gross profit.
-- Overstock.
-- Stockout or low-stock risk.
-- Purchase-cost variance.
-
-The workbook uses configurable thresholds to flag exceptions. Exact status labels and precedence should be verified against the final implementation.
-
-**Example purchase-cost threshold pattern:**
-
-```text
-IF absolute cost variance exceeds configured threshold:
-    Flag for investigation
-ELSE:
-    No cost-variance alert
-```
-
-**Budget attainment:**
-
-```text
-Gross-Profit Budget Attainment
-    = Actual Gross Profit / Gross-Profit Budget Target
-```
-
-When the budget target is zero or missing, the dashboard should display a controlled unavailable status rather than an invalid ratio.
-
-**Channel contribution:** The specification includes an estimated platform-fee rate. A calculation that subtracts only that fee from gross profit is a partial contribution measure, not a complete channel profit calculation. Other channel-specific expenses must be included separately if the business needs a fully loaded channel comparison.
-
-</details>
-
-### Validation Rules
-
-The following rules describe the checks needed to keep the analytical outputs interpretable. Where the source specification does not define a precise automated error state, the expected behavior is stated as an implementation requirement rather than a claim that the workbook already enforces it.
-
-| Field or Area | Validation Rule | Expected Error Behavior |
-|---|---|---|
-| Base currency | Define one base currency and use it consistently across reporting outputs | Flag inconsistent currency settings; do not silently mix currencies |
-| Exchange rates | Require a valid, positive rate for every foreign currency that needs conversion | Flag missing or invalid rates; affected converted amounts should not be treated as verified |
-| Analysis period | Require a positive number of days | Reject or flag zero, negative, or missing periods |
-| Margin thresholds | Use valid percentage values and ensure the intended ordering of target and minimum thresholds | Flag invalid settings for review |
-| Channel fee rate | Require a valid rate consistent with the expected percentage convention | Flag invalid values rather than allowing unintended negative or inflated contributions |
-| ABC boundaries | Require cumulative-value thresholds between 0% and 100%, with the A boundary no greater than the B boundary | Flag inconsistent boundaries |
-| Purchase-cost variance threshold | Require a non-negative percentage threshold | Flag negative or non-numeric settings |
-| Budget target | Require a valid numeric target for attainment reporting | Display an unavailable status when the denominator is zero or missing |
-| Sales quantity | Validate numeric quantities and investigate invalid records before calculating profitability | Exclude or flag invalid rows according to the documented import policy |
-| Unit selling price | Validate numeric values and the currency convention used by the source export | Flag invalid prices; do not silently interpret missing prices as verified zero-price sales |
-| Line discount rate | Validate the rate's numeric representation and permitted business range | Flag invalid rates; avoid applying the discount twice |
-| Purchase quantity | Validate received quantities and identify zero or negative quantities requiring special treatment | Flag records that cannot be safely included in weighted-average cost |
-| Purchase unit price | Validate numeric values and currency consistency | Flag invalid prices and prevent them from silently distorting cost benchmarks |
-| SKU identifiers | Normalize casing and surrounding spaces consistently across all three imports | Flag missing or unmatched identifiers; investigate ambiguous matches |
-| Inventory quantities | Validate physical, reserved, and incoming quantities separately | Flag inconsistent or invalid balances; do not assume incoming stock is physically available |
-| Cost matching | Require a valid cost source or an explicitly approved fallback | Flag unmatched costs; do not interpret missing cost as confirmed zero cost |
-| Gross-margin calculation | Do not divide by zero net revenue | Return a controlled blank or explicit status |
-| Days-of-supply calculation | Do not divide by zero average daily sales | Return a no-recent-sales or equivalent status |
-| Dynamic-array output ranges | Keep the formula spill area clear of manually entered values | Resolve the blocking cells without deleting the formula anchor |
-| Import layout | Match source columns to the expected field definitions | Correct the import mapping before relying on downstream calculations |
-
-### Known Limitations and Compatibility
-
-#### Excel Compatibility
-
-The workbook specification relies on modern dynamic-array functions, including `FILTER`, `UNIQUE`, `SORTBY`, and `SCAN`. It requires Microsoft 365, Excel 2021, Excel 2024, or a compatible WPS version supporting the necessary functions.
-
-Excel 2016, Excel 2019, and earlier versions are not supported by the specified calculation design.
-
-#### Data Volume
-
-The specification targets up to 50,000 detail rows per source table, with a recommended combined total below 100,000 rows to maintain responsive calculation performance. Actual performance depends on the spreadsheet application, hardware, formula complexity, and the size of the imported data.
-
-#### Editing and Collaboration
-
-- Do not manually sort, type into, or overwrite dynamic-array spill ranges.
-- Avoid having multiple users independently paste and modify source data in the same working copy.
-- Keep a separate copy of the original exports so that import errors can be traced and corrected.
-- Review SKU matches, currency settings, and unit-cost assumptions before using the outputs for purchasing or pricing decisions.
-
-#### Cost and Profit Interpretation
-
-Purchase-receipt-based costs may not match the accounting system's recognized COGS in every situation. Freight, duties, landed-cost allocation, returns, supplier credits, write-offs, and inventory valuation policies can create differences.
-
-The calculated margin should therefore be treated as an operational analytical result based on the configured cost method, not automatically as a substitute for reconciled financial statements.
-
-</details>
-
-
----
+| `C7` | Analysis period in days | `90` | Sets the sales velocity observation window |
+| `C8` | Target gross-margin benchmark | `35%` | Defines target SKU profitability |
+| `C9` | Minimum acceptable gross margin | `10%` | Flags low-margin products |
+| `C10` | Channel platform-fee rate | `5%` | Estimates channel contribution after platform fees |
+| `C11` | Low-stock warning threshold | `15` days | Flags limited Days of Supply |
+| `C12` | Overstock threshold | `90` days | Flags excessive Days of Supply |
+| `C13` | Slow-moving inventory sales threshold | `0` units | Identifies stocked SKUs with insufficient observed sales |
+| `C14` | ABC A-class cumulative value threshold | `70%` | Upper cumulative value boundary for Class A |
+| `C15` | ABC B-class cumulative value threshold | `90%` | Upper cumulative value boundary for Class B |
+| `C16` | Purchase-cost variance threshold | `15%` | Flags material purchasing cost shifts |
+| `C17` | Monthly gross-profit budget target | `500,000` | Denominator for budget-attainment reporting |
+
+*Note: Defaults are illustrative reference settings, not live FX quotes or universal benchmarks. Configure `C5` and `C6` consistently with the base currency selected in `C4`.*
+
+#### Required Source Fields (`Import_` Tabs)
+
+| Worksheet | Required Business Fields (Count) |
+| :--- | :--- |
+| `Import_Sales` | Sales order number, sales date, channel, customer, original SKU, quantity, unit selling price, transaction currency, line discount rate *(9 fields)* |
+| `Import_Inventory` | Original SKU, product name, category, warehouse, physical quantity, reserved quantity, incoming purchase quantity, reference unit cost *(8 fields)* |
+| `Import_Purchases` | Purchase order number, receipt date, supplier, original SKU, received quantity, purchase unit price, settlement currency *(7 fields)* |
+
+*Actual Cin7 Core / Cin7 Omni CSV exports may include additional columns or different headers; align exported columns to the expected import layout before routine pasting.*
+
+### Browser Trial Architecture vs. Excel Workbook
+
+The GitHub Pages trial (`https://hyvoid.github.io/cin7-excel-reporting-template/`) implements a client-side browser preview demonstrating sample SKU margin tables, ABC inventory views, and exception rules. It does not replicate the 12-worksheet Excel pipeline, raw Cin7 CSV ingestion tabs, multi-currency `Cost_Engine`, full `Validation` controls, or local `.xlsx` archiving.
+
+### Illustrative Worked Example
+
+*The following scenario is an illustrative example (not actual company results) using a 90-day analysis window, 35% target margin, 10% minimum margin, 15-day low-stock limit, and 90-day overstock limit:*
+
+| Input or Calculated Metric | Illustrative Value |
+| :--- | ---: |
+| Net sales in analysis period | `100,000` |
+| Matched COGS | `85,000` |
+| Gross profit | `15,000` |
+| Gross margin | `15%` |
+| Physical stock | `500` units |
+| Reserved stock | `100` units |
+| Net unreserved physical stock | `400` units |
+| Units sold during 90-day period | `900` units |
+| Average daily sales | `10` units/day |
+| Days of supply (DOS) | `40` days |
+
+Here, gross margin ($15\%$) sits below the $35\%$ target but above the $10\%$ minimum threshold, prompting a pricing or supplier-cost review rather than an immediate delisting. Stock coverage ($40$ days) sits comfortably between the $15$-day and $90$-day bounds, though actual reorder decisions still require verifying supplier lead time and safety-stock policies.
+
+### Formula Reference Patterns
+
+The patterns below document the core calculation logic across the engines (adapt column references to exact worksheet ranges if customizing):
+
+1. **SKU Standardization & Multi-Warehouse Roll-Up (`Data_Cleaning`):**
+   ```excel
+   =UPPER(TRIM(SKU_Cell))
+   =UNIQUE(Standardized_SKU_Range)
+   =SUMIFS(Physical_Quantity_Range, Standardized_SKU_Range, Current_SKU)
+   ```
+   *(Apply consistently across physical, reserved, and incoming stock using the normalized SKU key.)*
+
+2. **Purchase Cost & PO Variance (`Cost_Engine`):**
+   - $\text{Base-Currency Purchase Amount} = \text{Received Qty} \times \text{Purchase Unit Price} \times \text{FX Rate}$
+   - $\text{Weighted-Average Unit Cost} = \frac{\sum \text{Base-Currency Purchase Amount}}{\sum \text{Valid Received Qty}}$
+   - $\text{Cost Variance Rate} = \frac{\text{Latest Unit Cost} - \text{Reference Unit Cost}}{\text{Reference Unit Cost}}$ *(flagged when $|\text{Cost Variance Rate}| > \text{Threshold}$; missing/zero reference cost handled as unavailable rather than a valid ratio)*
+
+3. **Sales Line Profitability (`Margin_Engine`):**
+   - $\text{Net Sales Revenue} = \text{Qty} \times \text{Unit Selling Price} \times (1 - \text{Line Discount Rate}) \times \text{FX Rate}$ *(avoid double-applying discounts if exports already provide net revenue)*
+   - $\text{COGS} = \text{Valid Sales Qty} \times \text{Matched Unit Cost}$
+   - $\text{Gross Profit} = \text{Net Sales Revenue} - \text{COGS}$, $\quad \text{Gross Margin} = \frac{\text{Gross Profit}}{\text{Net Sales Revenue}}$ *(guarded against zero revenue)*
+
+4. **Inventory Health & ABC Classification (`Inventory_Analytics`):**
+   - $\text{Unreserved Physical Stock} = \text{Physical Stock} - \text{Reserved Stock}$
+   - $\text{Average Daily Sales} = \frac{\text{Period Units Sold}}{\text{Analysis Period Days}}$
+   - $\text{Days of Supply} = \frac{\text{Available Stock}}{\text{Average Daily Sales}}$ *(returns controlled status such as `No Recent Sales` when average daily sales $= 0$)*
+   - **ABC Classification:** Sorts SKUs by inventory value descending, computes cumulative value share via dynamic arrays (`SORTBY`, `SCAN`), and maps against `Parameters` `C14` and `C15`.
+
+5. **Exceptions & Dashboard (`Exception_Report`, `Executive_Dashboard`):**
+   - Evaluates five primary exception classes: zero gross profit, negative gross profit, overstock, stockout/low-stock risk, and purchase-cost variance.
+   - $\text{Gross-Profit Budget Attainment} = \frac{\text{Actual Gross Profit}}{\text{Gross-Profit Budget Target}}$ *(guarded when target $= 0$ or blank)*.
+
+### Validation Rules & Governance Controls
+
+| Field or Area | Validation Requirement | Expected Behavior |
+| :--- | :--- | :--- |
+| Base currency & FX rates | Consistent base currency (`C4`) and valid positive rates (`C5:C6`) | Flag missing/invalid rates; prevent unverified mixed-currency sums |
+| Analysis period & thresholds | Positive days (`C7`), ordered margin thresholds (`C8 >= C9`), valid ABC bounds ($0\% \le \text{A} \le \text{B} \le 100\%$), non-negative variance limit | Flag invalid configuration values before relying on alerts |
+| Budget target | Valid numeric target (`C17`) | Display controlled unavailable status if zero or missing |
+| Sales & purchase lines | Valid numeric quantities, prices, discount conventions, and consistent currencies | Flag invalid rows; prevent double-discounted net sales or distorted WAC |
+| SKU identifiers & cost matching | Consistent `UPPER(TRIM(...))` normalization; valid cost source or approved fallback | Flag unmatched SKUs or missing costs; never treat missing cost as verified zero COGS |
+| Inventory quantities | Separate physical, reserved, and incoming balances | Do not treat incoming PO stock as physically available unless policy allows |
+| Zero-denominator guards | Protect gross margin (zero revenue) and DOS (zero velocity) | Return controlled blank or `No Recent Sales` status instead of `#DIV/0!` |
+| Dynamic-array spill ranges | Keep formula output areas clear and preserve column import layouts | Resolve blocking cells without deleting anchor formulas |
+
+### Compatibility, Volume Limits & Collaboration
+
+- **Excel Version:** Uses `UNIQUE`, `FILTER`, `SORT`, `SORTBY`, `XLOOKUP`, `SUMIFS`, `LET`, `SCAN`, `MAP`, and `LAMBDA`. Requires **Microsoft 365**, **Excel 2024**, or **Excel for the Web** (or a compatible spreadsheet engine supporting `LAMBDA`, `MAP`, and `SCAN`). Excel 2016, Excel 2019, and perpetual Excel 2021 without `MAP`/`SCAN`/`LAMBDA` are not supported.
+- **Data Volume:** Targets up to **50,000 detail rows per source table**, with a recommended combined total below **100,000 rows** for responsive recalculation.
+- **Editing Discipline:** Never type into or manually sort dynamic-array spill ranges; avoid concurrent manual CSV pasting by multiple users in the same file; keep untouched copies of raw Cin7 CSV exports for auditability.
 
 ### Troubleshooting
 
-<details>
-<summary>Why does Excel show #SPILL!?</summary>
-
-A dynamic-array formula cannot expand because one or more cells in its output range are occupied.
-
-1. Select the cell displaying `#SPILL!`.
-2. Inspect the indicated spill range for manually entered values, spaces, or other blocking content.
-3. Clear only the unintended contents blocking the spill range.
-4. Preserve the formula in the anchor cell.
-5. Confirm that the output expands as expected.
-
-Do not clear the formula anchor when troubleshooting a blocked spill range.
-
-</details>
-
-<details>
-<summary>Why does a new product show 100% gross margin or zero COGS?</summary>
-
-The product may be missing from the inventory reference data, have no valid purchase-receipt history, or lack a configured reference unit cost.
-
-1. Check whether the SKU exists in the inventory import.
-2. Confirm that its identifier matches the normalized SKU used by sales and purchasing records.
-3. Check whether valid purchase receipts exist for the product.
-4. If the product has no purchase history, confirm whether a legitimate reference unit cost is available.
-5. Recalculate and verify the resulting margin before using it for pricing or purchasing decisions.
-
-A zero-cost result should not automatically be interpreted as a genuinely cost-free product.
-
-</details>
-
-<details>
-<summary>Why do sales, purchase, or inventory totals look inconsistent?</summary>
-
-Check the reporting period, transaction currency, duplicate source rows, SKU matching, and the grain of each imported dataset. Sales and purchase tables are transaction-level records, while inventory is a snapshot by SKU and warehouse. Summing or matching these datasets without respecting their different levels of detail can produce misleading results.
-
-Compare a small sample of source records with the corresponding calculated output before relying on aggregate totals.
-
-</details>
+- **`#SPILL!` errors:** Select the error cell, inspect the highlighted spill area for manually entered text, spaces, or merged cells, clear only the obstructing cells (preserving the anchor formula), and confirm the array expands.
+- **New product shows $100\%$ gross margin or zero COGS:** Verify the SKU exists in `Import_Inventory` or `Import_Purchases`, confirm normalized SKU matching, check for valid purchase receipts or a reference unit cost, and treat zero-cost outputs as unverified until confirmed.
+- **Totals look inconsistent across sales, inventory, and purchases:** Check date windows, transaction currencies, duplicate rows, and data grain—sales and purchases are transaction-level logs while inventory is a point-in-time snapshot by SKU and warehouse. Spot-check a single SKU end to end before relying on aggregate totals.
 
 </details>
 
 ---
 
+## Questions, Feedback & Ongoing Product Updates
 
-## Other Tools in This Series
+This product is maintained and improved through practical use and user feedback. If you use the tool, you can ask questions, suggest improvements, report issues, or follow product updates through the links below:
 
-Theseus Workshop develops lightweight Excel-based business decision tools for recurring operational and financial problems.
+- **Questions & workflow fit:** [Ask about Cin7 export columns, SKU normalization, WAC vs. latest cost, channel fees, SOH vs. ATP, ABC/DOS, or PO variance](https://github.com/HyVoid/business-decision-toolbox/discussions/categories/questions)
+- **Ideas & improvements:** [Suggest Cin7 export mappings, inventory exception rules, or dashboard metrics](https://github.com/HyVoid/business-decision-toolbox/discussions/categories/ideas)
+- **Report a bug or technical issue:** [Open the cin7-excel-reporting-template issue form](https://github.com/HyVoid/cin7-excel-reporting-template/issues/new?template=bug-report.yml) *(include the smallest reproducible example, affected worksheet, input field, Excel version, expected vs. actual result, and specify whether the issue occurred in the browser demo or Excel workbook)*
+- **Product updates & changelog:** [Follow product updates](https://github.com/HyVoid/business-decision-toolbox/discussions/categories/product-updates)
 
-- **[project-time-tracking-excel-template](https://github.com/HyVoid/project-time-tracking-excel-template)** — Which projects are drifting on time cost or margin? — Analyze project labor cost allocation and profitability across active project portfolios.
-- **[Caf-audit-tool-for-efficient-reviews](https://github.com/HyVoid/Caf-audit-tool-for-efficient-reviews)** — Which operational dimension is costing the most revenue and does the financial leakage demand immediate intervention? — Convert structured cafe observations into a weighted diagnostic score financial leakage estimate and prioritized corrective action list.
-- **[Restaurant-Menu-Configuration-Modifier-Pricing-Toolkit](https://github.com/HyVoid/Restaurant-Menu-Configuration-Modifier-Pricing-Toolkit)** — Is the menu consistently priced across all modifier combinations and sizes or are there hidden pricing errors waiting to surface? — Centralize restaurant menu configuration modifier pricing rules and POS-ready menu data into one governed source of truth.
-- **[wedding-planner](https://github.com/HyVoid/wedding-planner)** — Which wedding planning tasks costs and timelines need coordination? — Coordinate vendor management task tracking and budget control across wedding planning workflows.
-- **[manufacturing-capacity-planning-template](https://github.com/HyVoid/manufacturing-capacity-planning-template)** — Is labor capacity being utilized efficiently or does the operation need different staffing or scheduling? — Transform production plans and labor data into capacity utilization labor cost allocation and staffing decisions.
-- **[employee-performance-dashboard-excel](https://github.com/HyVoid/employee-performance-dashboard-excel)** — Which employees and projects are at risk of delivery failure and where should management intervene before deadlines pass? — Connect annual work planning execution tracking weighted performance evaluation and management reporting into one continuous operational workflow.
-- **[rental-property-management-excel-template](https://github.com/HyVoid/rental-property-management-excel-template)** — Which units are losing revenue through undetected vacancy and which turnovers need immediate action? — Transform booking records into live occupancy status vacancy intelligence and operational alerts across an entire rental portfolio.
-- **[workforce-planning-payroll-excel-dashboard](https://github.com/HyVoid/workforce-planning-payroll-excel-dashboard)** — Is the organization burning through annual workforce capacity faster than planned and which departments need intervention before overtime costs spiral? — Consolidate payroll spending annual contracted hours overtime ratios and workforce utilization into one cross-department capacity planning framework.
-- **[warehouse-billing-excel-template](https://github.com/HyVoid/warehouse-billing-excel-template)** — Are warehouse billing charges accurate and traceable to underlying operational records? — Calculate warehouse storage, handling, and transport charges into auditable customer billing statements.
-- **[commercial-hvac-plumbing-bid-estimator](https://github.com/HyVoid/commercial-hvac-plumbing-bid-estimator)** — What is a defensible, auditable bid price for this commercial MEP project? — Estimate and track commercial MEP project costs from takeoff to final bid submission.
-- **[landed-cost-calculator-excel](https://github.com/HyVoid/landed-cost-calculator-excel)** — Why does the SKU-level landed cost from my ERP differ from the freight forwarder's API, and which allocation method is causing the margin erosion? — Reconcile and benchmark landed cost calculations against a practitioner template to trace SKU-level cost allocation differences to their underlying accounting logic.
-- **[hoa-budget-accounting-spreadsheet](https://github.com/HyVoid/hoa-budget-accounting-spreadsheet)** — Are our HOA funds being allocated correctly and are we on track with our budget? — Categorize transactions and generate budget variance reports for HOA financial management.
-- **[homeowner-management-excel-template](https://github.com/HyVoid/homeowner-management-excel-template)** — What is my true total cost of homeownership, including all hidden expenses? — Calculate the total cost of homeownership by integrating mortgage, utilities, maintenance, and capital improvements.
-- **[crew-scheduling-excel-template](https://github.com/HyVoid/crew-scheduling-excel-template)** — Will my current crew be able to handle the workload when project dates shift and overlap? — Forecast crew demand and staffing gaps across a 12-month horizon to support capacity planning decisions.
-- **[Schedule-Driven-Construction-Cash-Curve-Workbook](https://github.com/HyVoid/Schedule-Driven-Construction-Cash-Curve-Workbook)** — How will my construction project's cash flow and planned progress unfold over time based on the schedule? — Convert construction schedules and bid-item registers into automated S-curves, time-phased cost forecasts, and planned progress trackers.
-- **[shop-floor-mrp-kanban-excel-system](https://github.com/HyVoid/shop-floor-mrp-kanban-excel-system)** — Will our shift-level welding schedule run without line-stop material shortages? — Calculate BOM-driven material requirements and Kanban replenishment signals from shift-level production schedules.
+*Privacy & data handling reminder: Share synthetic or adequately de-identified examples only. Do not publish raw Cin7 exports, customer or order details, supplier identifiers, private SKU cost lists, inventory valuation reports, credentials, API tokens, or confidential sales data in public GitHub issues or discussions. Use synthetic SKU IDs, quantities, costs, and transaction values. For browser-based tools, do not infer data storage, transmission, or retention behavior from the user interface alone—use synthetic data whenever uncertain.*
 
-Explore the available projects on the [Theseus Workshop GitHub profile](https://github.com/HyVoid).
+---
+
+## About Theseus Workshop
+
+**Practical industry frameworks, simplified into everyday Excel tools.**
+
+Theseus Workshop turns established business and operational logic into practical, lightweight decision tools. Our focus is to make useful analysis accessible through familiar spreadsheets, with clear workflows and without unnecessary software complexity.
+
+- **Get this tool:** [Cin7 Business Performance Analyzer Excel Workbook](https://theseusworkshop.com/l/ykwzbo?utm_source=github&utm_medium=GitHub%20README&utm_campaign=readme%20new%20launch&utm_content=cin7-excel-reporting-template)
+- **Browse all toolkits:** [Theseus Workshop](https://theseusworkshop.com)
+
+### Companion Tools
+
+If your Cin7 reporting connects to landed-cost reconciliation, warehouse billing, or production capacity planning, these adjacent tools cover related operational decisions:
+
+- **[landed-cost-calculator-excel](https://github.com/HyVoid/landed-cost-calculator-excel)** — Reconciles ERP SKU-level landed costs against freight forwarder charges and allocation methods to trace margin erosion.
+- **[warehouse-billing-excel-template](https://github.com/HyVoid/warehouse-billing-excel-template)** — Calculates warehouse storage, handling, and transport charges into auditable customer billing statements.
+- **[manufacturing-capacity-planning-template](https://github.com/HyVoid/manufacturing-capacity-planning-template)** — Connects production plans and labor data to evaluate capacity utilization, labor cost allocation, and staffing decisions.
+- **[shop-floor-mrp-kanban-excel-system](https://github.com/HyVoid/shop-floor-mrp-kanban-excel-system)** — Calculates BOM-driven material requirements and Kanban replenishment signals from shift-level production schedules.
+
+---
 
 ## License
 
-This project is released under the **Apache License 2.0**. See the repository's `LICENSE` file for the complete license terms.
+The files in this repository are licensed under the **Apache License 2.0**.
+
+See the repository's [LICENSE](LICENSE) file for the complete license terms. If packaged Excel deliverables downloaded via external store listings specify additional or separate terms, refer to the license documentation included with that package.
+
+---
+
+## Stay Connected with Theseus Workshop
+
+This workbook is part of a wider collection of practical tools for recurring business decisions. **Theseus Workshop** turns established business and industry logic into straightforward Excel tools that everyday operators can use—without unnecessary software complexity.
+
+If you would like to hear about new tools, practical workflow ideas, and updates from our work, you are welcome to follow along *(completely optional)*:
+
+1. **Browse all toolkits:** [Theseus Workshop](https://theseusworkshop.com)
+2. **Read the Journal:** [learn the magic here](https://blog.theseusworkshop.com/)
+3. **subscribe to our latest updates:** [let's see what's cool next](https://theseusworkshop.com/subscribe)
+
+Thank you again for being part of **Theseus Workshop**. We hope this workbook makes your inventory and profitability reviews clearer, smoother, and more rewarding.
