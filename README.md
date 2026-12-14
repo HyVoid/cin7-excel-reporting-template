@@ -376,7 +376,7 @@ If your Cin7 reporting connects to landed-cost reconciliation, warehouse billing
 - **[landed-cost-calculator-excel](https://github.com/HyVoid/landed-cost-calculator-excel)** — Reconciles ERP SKU-level landed costs against freight forwarder charges and allocation methods to trace margin erosion.
 - **[warehouse-billing-excel-template](https://github.com/HyVoid/warehouse-billing-excel-template)** — Calculates warehouse storage, handling, and transport charges into auditable customer billing statements.
 - **[manufacturing-capacity-planning-template](https://github.com/HyVoid/manufacturing-capacity-planning-template)** — Connects production plans and labor data to evaluate capacity utilization, labor cost allocation, and staffing decisions.
-- **[shop-floor-mrp-kanban-excel-system](https://github.com/HyVoid/shop-floor-mrp-kanban-excel-system)** — Calculates BOM-driven material requirements and Kanban replenishment signals from shift-level production schedules.
+- **[Material-Flow-Control](https://github.com/HyVoid/Material-Flow-Control)** — Calculates BOM-driven material requirements and Kanban replenishment signals from shift-level production schedules.
 
 ---
 
